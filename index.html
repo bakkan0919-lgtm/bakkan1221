@@ -1,0 +1,2301 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>晚清的社會文化變遷｜費曼原理互動歷史簡報</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing Style Tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-control: #c8c4b8;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e6f0f3;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Noto Sans TC', 'Geist Mono', monospace;
+      --font-mono: 'Geist Mono', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* 3. Shared Foundation Tokens */
+      --positive: #2b6e52;
+      --positive-soft: #e4f1eb;
+      --warning: #8f5300;
+      --warning-soft: #fcf1d8;
+      --error-soft: #fbeae8;
+      --focus: #1f4e5f;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.125rem, 1.4rem + 2.8vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Dossier Header & Section Bars */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+    .dossier-meta-zh {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.16;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin: var(--space-md) 0 0;
+      max-width: 62ch;
+      line-height: 1.55;
+    }
+
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.2;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .section-deck {
+      font-weight: 600;
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg);
+      max-width: 65ch;
+      font-size: 1.05rem;
+    }
+    h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 0 0 var(--space-sm);
+    }
+
+    .prose-col {
+      max-width: 65ch;
+    }
+    .prose-col p {
+      margin: 0 0 var(--space-md);
+    }
+
+    /* Roadmap & Live Telemetry Bar */
+    .feynman-roadmap {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+    .roadmap-step {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      cursor: pointer;
+      text-align: left;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .roadmap-step:hover {
+      background: var(--surface-container);
+    }
+    .roadmap-step.is-done {
+      border-color: var(--positive);
+      background: var(--positive-soft);
+    }
+    .roadmap-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .index-num {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: var(--label-tracking);
+    }
+    .roadmap-status {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .roadmap-step.is-done .roadmap-status {
+      color: var(--positive);
+    }
+    .roadmap-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+    .roadmap-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      line-height: 1.4;
+    }
+
+    /* Progress Strip */
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-md);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .status-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+    }
+    .metric-inline {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .metric-label {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .metric-value {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 1.05rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--secondary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--border-control);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+    .btn-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+    .btn-gold:hover {
+      background: var(--tertiary-soft);
+    }
+    .btn.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Cards & Callouts */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .tag-chip {
+      display: inline-block;
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+    .tag-chip-teal {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+
+    /* Two-column layouts */
+    .split-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Analogy Comparison Block */
+    .analogy-card {
+      border-left: 4px solid var(--primary-container);
+    }
+    .textbook-card {
+      border-left: 4px solid var(--outline-variant);
+      background: var(--surface-container);
+    }
+
+    /* Map & Era Simulator */
+    .map-stage {
+      position: relative;
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .map-svg {
+      width: 100%;
+      height: auto;
+      min-height: 300px;
+      display: block;
+    }
+    .port-btn-group {
+      cursor: pointer;
+    }
+    .port-dot {
+      transition: transform var(--dur-micro) var(--ease-out);
+    }
+    .port-label {
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 700;
+      fill: var(--on-surface);
+    }
+    .port-detail-box {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+    }
+
+    .era-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .city-vs-rural {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .panel-city {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .panel-rural {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .gap-meter {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+    }
+    .meter-track {
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin: var(--space-xs) 0;
+    }
+    .meter-fill {
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .meter-fill-rural {
+      background: var(--data-4);
+    }
+
+    /* Section 02: 6 Facets of Urban Life */
+    .facet-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .facet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .facet-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      margin: 0;
+    }
+    .reaction-toggle {
+      margin-top: auto;
+      padding-top: var(--space-sm);
+      border-top: 1px dashed var(--outline-variant);
+    }
+    .reaction-answer {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--secondary-soft);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+    }
+
+    /* Table styling (Broadsheet/Briefing clean rules) */
+    .briefing-table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    .briefing-table th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--secondary);
+      border-bottom: 1.5px solid var(--outline);
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+    }
+    .briefing-table td {
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      vertical-align: top;
+    }
+    .briefing-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    /* Quiz / Interactive Checkpoints */
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .option-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      justify-content: flex-start;
+      background: var(--surface-container-low);
+      border: 1px solid var(--border-control);
+      color: var(--on-surface);
+      padding: 0.75rem 1rem;
+      font-weight: 500;
+    }
+    .option-btn:hover {
+      background: var(--surface-container);
+    }
+    .option-btn.is-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      font-weight: 700;
+    }
+    .option-btn.is-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .feedback-box {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 4px solid var(--secondary);
+      background: var(--surface-container);
+      font-size: 0.95rem;
+    }
+    .feedback-box.is-correct {
+      border-left-color: var(--positive);
+      background: var(--positive-soft);
+    }
+    .feedback-box.is-wrong {
+      border-left-color: var(--error);
+      background: var(--error-soft);
+    }
+
+    /* Viewpoint Diagnostic Widget */
+    .classify-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      padding: var(--space-md) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .classify-row:last-child { border-bottom: 0; }
+    .classify-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Qiu Jin Choice Cards */
+    .qiujin-stage {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .dilemma-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      container-type: inline-size;
+    }
+    .dilemma-choices {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    @container (max-width: 520px) {
+      .dilemma-choices {
+        grid-template-columns: 1fr;
+      }
+    }
+    .choice-outcome {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      border-top: 2px solid var(--secondary);
+    }
+
+    /* Feynman Teach-Back Studio */
+    .studio-panel {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .field-label {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .select-control, .textarea-control {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      line-height: 1.55;
+    }
+    .select-control {
+      padding-right: 2.25rem;
+      min-height: 44px;
+    }
+    .textarea-control {
+      min-height: 130px;
+      resize: vertical;
+    }
+    .brick-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .brick-btn {
+      min-height: 36px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.875rem;
+      background: var(--surface-container);
+      border: 1px solid var(--border-control);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .brick-btn:hover {
+      background: var(--tertiary-soft);
+      border-color: var(--tertiary);
+    }
+
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .check-pill {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+      font-size: 0.875rem;
+    }
+    .check-pill.pass {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+    }
+    .check-pill.warn {
+      background: var(--warning-soft);
+      border-color: var(--warning);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    .section-reveal {
+      opacity: 1;
+      transform: none;
+    }
+
+    .sources-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 760px) {
+      .feynman-roadmap {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .split-2, .split-equal, .city-vs-rural, .check-grid {
+        grid-template-columns: 1fr;
+      }
+      .classify-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .feynman-roadmap {
+        grid-template-columns: 1fr;
+      }
+      .figure-card, .studio-panel, .quiz-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- ==================== HERO & FEYNMAN ROADMAP ==================== -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">
+            <i data-lucide="compass" style="width:14px;height:14px;" aria-hidden="true"></i>
+            費曼歷史簡報
+          </span>
+          <span class="dossier-meta">HIST-2A // CH.06</span>
+          <span class="dossier-meta-zh">八年級上學期歷史・第6課 晚清的社會文化變遷</span>
+        </div>
+        <span class="dossier-meta" id="saved-status-badge">進度自動儲存已待命</span>
+      </div>
+
+      <h1 class="title">當西洋電燈照進大清街頭：晚清社會如何從「鎖死」走向「重開機」？</h1>
+      <p class="standfirst">
+        不用死背課文年份！跟著物理學家費曼的學習原則——先看懂生活類比、再用白話拆解「上海摩登生活」與「婦女角色大翻轉」、接著抓出會考陷阱，最後挑戰用自己的話講給學弟妹聽。
+      </p>
+
+      <!-- 4-Step Feynman Roadmap -->
+      <nav aria-label="費曼學習四步驟導航" class="feynman-roadmap">
+        <button type="button" class="roadmap-step" id="nav-step-1" onclick="jumpToSection('sec-1')">
+          <div class="roadmap-top">
+            <span class="index-num">STEP 01</span>
+            <span class="roadmap-status" id="status-step-1">待探索</span>
+          </div>
+          <span class="roadmap-title">生活類比：開關在哪？</span>
+          <span class="roadmap-sub">從五口通商與租界地圖看懂城鄉差距</span>
+        </button>
+
+        <button type="button" class="roadmap-step" id="nav-step-2" onclick="jumpToSection('sec-2')">
+          <div class="roadmap-top">
+            <span class="index-num">STEP 02</span>
+            <span class="roadmap-status" id="status-step-2">待探索</span>
+          </div>
+          <span class="roadmap-title">白話拆解：城市與媒體</span>
+          <span class="roadmap-sub">自來水、賽馬與《萬國公報》的衝擊</span>
+        </button>
+
+        <button type="button" class="roadmap-step" id="nav-step-3" onclick="jumpToSection('sec-3')">
+          <div class="roadmap-top">
+            <span class="index-num">STEP 03</span>
+            <span class="roadmap-status" id="status-step-3">待探索</span>
+          </div>
+          <span class="roadmap-title">觀點對撞：家族與女權</span>
+          <span class="roadmap-sub">保國強種 vs 天賦女權、秋瑾的抉擇</span>
+        </button>
+
+        <button type="button" class="roadmap-step" id="nav-step-4" onclick="jumpToSection('sec-4')">
+          <div class="roadmap-top">
+            <span class="index-num">STEP 04</span>
+            <span class="roadmap-status" id="status-step-4">待挑戰</span>
+          </div>
+          <span class="roadmap-title">偵錯破案＆費曼輸出</span>
+          <span class="roadmap-sub">會考真題實戰＋小老師白話認證台</span>
+        </button>
+      </nav>
+
+      <!-- Live Progress Strip -->
+      <div class="status-strip">
+        <div class="status-metrics">
+          <div class="metric-inline">
+            <span class="metric-label">探索任務完成</span>
+            <span class="metric-value" id="hud-tasks">0 / 4</span>
+          </div>
+          <div class="metric-inline">
+            <span class="metric-label">會考偵錯得分</span>
+            <span class="metric-value" id="hud-quiz">0 / 5</span>
+          </div>
+          <div class="metric-inline">
+            <span class="metric-label">費曼小老師草稿</span>
+            <span class="metric-value" id="hud-feynman">未儲存</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-secondary" id="reset-progress-btn" onclick="resetProgress(this)">
+          <i data-lucide="rotate-ccw" style="width:16px;height:16px;" aria-hidden="true"></i>
+          重設學習紀錄
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== SECTION 01: ANALOGY & MAP ==================== -->
+    <section id="sec-1" class="section-reveal" aria-labelledby="sec-1-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">01</span>
+          <span class="dossier-meta">FEYNMAN STEP 1 // ANALOGY &amp; MECHANISM</span>
+        </div>
+        <span class="tag-chip">核心機制：為什麼變化從海邊開始？</span>
+      </div>
+
+      <h2 id="sec-1-heading" class="section-title">先別背「國中之國」：想像學校操場被外校借走開成「國際特區」</h2>
+      <p class="section-deck">
+        費曼學習法的第一條鐵則：遇到陌生的專有名詞，先把它翻譯成你每天看得到的場景。
+      </p>
+
+      <div class="split-equal" style="margin-bottom: var(--space-lg);">
+        <article class="figure-card textbook-card">
+          <span class="tag-chip">課本怎麼寫</span>
+          <h3 style="margin-top: var(--space-sm);">開港通商與上海租界</h3>
+          <p style="margin:0;">
+            1842 年《南京條約》簽訂後，清廷被迫開放廣州、福州、寧波、廈門、上海五口通商。外國人在通商口岸劃定<strong>租界</strong>，由領事或工部局自治管理，成為不受中國政府管轄的「<strong>國中之國</strong>」，也是接觸西方文明的重要窗口。
+          </p>
+        </article>
+
+        <article class="figure-card analogy-card">
+          <span class="tag-chip tag-chip-teal">費曼白話類比</span>
+          <h3 style="margin-top: var(--space-sm);">全校第一條有冷氣跟 Wi-Fi 的獨立美食街</h3>
+          <p style="margin:0;">
+            以前全校只准跟校外買一個窗口的便當（廣州一口通商）。打輸球賽後，學校被迫開了五道大門，外校還直接租走操場一角（<strong>上海租界</strong>），裡面用外校的校規跟保全，連你們生教組長都不能進去管（<strong>國中之國</strong>）。外校為了自己住得舒服，裝了電燈、自來水跟柏油路——結果鄰近班級搶著去打工逛街，山上的偏遠班級卻還在點蠟燭！
+          </p>
+        </article>
+      </div>
+
+      <!-- Interactive Map + Era Slider -->
+      <div class="split-2">
+        <!-- Left: Treaty Port Vector Schematic Map -->
+        <div class="figure-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);margin-bottom:var(--space-sm);">
+            <h3 style="margin:0;">晚清通商口岸示意圖（點擊圓點看故事）</h3>
+            <span class="tag-chip">依課本圖 2-6-1 繪製</span>
+          </div>
+          <p style="font-size:0.9rem;color:var(--on-surface-variant);margin:0 0 var(--space-md);">
+            點選沿海或沿江港口，看看哪些是 1842 年第一批開門的窗口，哪裡又成為中國最早出現電燈、電車的城市。
+          </p>
+
+          <div class="map-stage">
+            <svg class="map-svg" viewBox="0 0 420 340" role="img" aria-label="晚清開放通商口岸向量示意圖，包含上海、寧波、福州、廈門、廣州、天津與漢口">
+              <!-- Ocean & Landmass Schematic -->
+              <rect x="0" y="0" width="420" height="340" fill="var(--secondary-soft)" rx="4"></rect>
+              <!-- Mainland China Schematic Coastline -->
+              <path d="M 35 15 L 260 15 L 275 55 L 245 78 L 280 95 L 265 118 L 298 158 L 288 188 L 262 222 L 238 258 L 195 278 L 150 295 L 110 315 L 35 315 Z"
+                    fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"></path>
+              <!-- Taiwan Schematic -->
+              <path d="M 306 218 C 316 214, 323 228, 319 248 C 315 268, 305 272, 300 258 C 296 242, 300 222, 306 218 Z"
+                    fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.2"></path>
+              <!-- Yangtze River -->
+              <path d="M 65 155 Q 140 170 205 162 T 293 158" fill="none" stroke="var(--data-1)" stroke-width="1.6" stroke-dasharray="4 3"></path>
+              <text x="128" y="152" font-size="11" fill="var(--secondary)" font-weight="600">長江</text>
+              <!-- Yellow River -->
+              <path d="M 60 88 Q 145 72 210 92 T 268 78" fill="none" stroke="var(--data-2)" stroke-width="1.4" stroke-dasharray="4 3"></path>
+              <text x="145" y="72" font-size="11" fill="var(--tertiary)" font-weight="600">黃河</text>
+
+              <!-- Port Markers (clickable) -->
+              <g class="port-btn-group" tabindex="0" role="button" aria-label="查看天津資訊" onclick="selectPort('tianjin')" onkeydown="handlePortKey(event, 'tianjin')">
+                <circle class="port-dot" id="dot-tianjin" cx="242" cy="52" r="7" fill="var(--data-3)" stroke="var(--on-primary)" stroke-width="2"></circle>
+                <text class="port-label" x="206" y="47">天津</text>
+              </g>
+
+              <g class="port-btn-group" tabindex="0" role="button" aria-label="查看漢口資訊" onclick="selectPort('hankou')" onkeydown="handlePortKey(event, 'hankou')">
+                <circle class="port-dot" id="dot-hankou" cx="195" cy="162" r="7" fill="var(--data-3)" stroke="var(--on-primary)" stroke-width="2"></circle>
+                <text class="port-label" x="180" y="182">漢口</text>
+              </g>
+
+              <g class="port-btn-group" tabindex="0" role="button" aria-label="查看上海資訊" onclick="selectPort('shanghai')" onkeydown="handlePortKey(event, 'shanghai')">
+                <circle class="port-dot" id="dot-shanghai" cx="294" cy="158" r="10" fill="var(--data-4)" stroke="var(--primary-container)" stroke-width="3"></circle>
+                <text class="port-label" x="309" y="162">上海（首座租界）</text>
+              </g>
+
+              <g class="port-btn-group" tabindex="0" role="button" aria-label="查看寧波資訊" onclick="selectPort('ningbo')" onkeydown="handlePortKey(event, 'ningbo')">
+                <circle class="port-dot" id="dot-ningbo" cx="288" cy="182" r="7" fill="var(--data-1)" stroke="var(--on-primary)" stroke-width="2"></circle>
+                <text class="port-label" x="300" y="186">寧波</text>
+              </g>
+
+              <g class="port-btn-group" tabindex="0" role="button" aria-label="查看福州資訊" onclick="selectPort('fuzhou')" onkeydown="handlePortKey(event, 'fuzhou')">
+                <circle class="port-dot" id="dot-fuzhou" cx="272" cy="215" r="7" fill="var(--data-1)" stroke="var(--on-primary)" stroke-width="2"></circle>
+                <text class="port-label" x="234" y="216">福州</text>
+              </g>
+
+              <g class="port-btn-group" tabindex="0" role="button" aria-label="查看廈門資訊" onclick="selectPort('xiamen')" onkeydown="handlePortKey(event, 'xiamen')">
+                <circle class="port-dot" id="dot-xiamen" cx="256" cy="238" r="7" fill="var(--data-1)" stroke="var(--on-primary)" stroke-width="2"></circle>
+                <text class="port-label" x="218" y="242">廈門</text>
+              </g>
+
+              <g class="port-btn-group" tabindex="0" role="button" aria-label="查看廣州資訊" onclick="selectPort('guangzhou')" onkeydown="handlePortKey(event, 'guangzhou')">
+                <circle class="port-dot" id="dot-guangzhou" cx="195" cy="275" r="7" fill="var(--data-1)" stroke="var(--on-primary)" stroke-width="2"></circle>
+                <text class="port-label" x="154" y="274">廣州</text>
+              </g>
+
+              <g class="port-btn-group" tabindex="0" role="button" aria-label="查看臺灣淡水與打狗資訊" onclick="selectPort('taiwan')" onkeydown="handlePortKey(event, 'taiwan')">
+                <circle class="port-dot" id="dot-taiwan" cx="312" cy="236" r="7" fill="var(--data-2)" stroke="var(--on-primary)" stroke-width="2"></circle>
+                <text class="port-label" x="327" y="244">臺灣（淡水・打狗）</text>
+              </g>
+
+              <!-- Legend -->
+              <g transform="translate(16, 20)">
+                <rect x="0" y="0" width="142" height="72" fill="var(--surface-container-low)" stroke="var(--outline-variant)" rx="3"></rect>
+                <circle cx="14" cy="18" r="5" fill="var(--data-1)"></circle>
+                <text x="26" y="22" font-size="11" fill="var(--on-surface)">1842 南京條約五口</text>
+                <circle cx="14" cy="38" r="5" fill="var(--data-3)"></circle>
+                <text x="26" y="42" font-size="11" fill="var(--on-surface)">1858–60 續開通商口岸</text>
+                <circle cx="14" cy="58" r="5" fill="var(--data-2)"></circle>
+                <text x="26" y="62" font-size="11" fill="var(--on-surface)">臺灣開港與日治變遷</text>
+              </g>
+            </svg>
+
+            <div class="port-detail-box" id="port-detail-box" aria-live="polite">
+              <strong id="port-detail-title" style="color:var(--secondary);">上海（1842 開放、1845 設首座租界）</strong>
+              <p id="port-detail-desc" style="margin: var(--space-xs) 0 0; font-size: 0.9375rem;">
+                中國第一個設立租界的城市，先有英、法、美租界，1863 年英美合併為「公共租界」。因交通便利、商業發達，最早引進自來水、電燈、電車與西式公園，成為晚清融合中西文化的龍頭城市。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: City vs Countryside Era Simulator -->
+        <div class="figure-card">
+          <h3 style="margin:0 0 var(--space-xs);">時光比較機：上海租界 vs 內陸鄉村</h3>
+          <p style="font-size:0.9rem;color:var(--on-surface-variant);margin:0 0 var(--space-md);">
+            切換三個時代切片，觀察為什麼課本說「現代化設施促進生活發展，卻也擴大了城鄉差距」。
+          </p>
+
+          <div class="era-controls" role="group" aria-label="選擇歷史時期">
+            <button type="button" class="btn btn-secondary is-active" id="era-btn-1840" onclick="setEra('1840')">1840 年代（剛開埠）</button>
+            <button type="button" class="btn btn-secondary" id="era-btn-1880" onclick="setEra('1880')">1880 年代（設施起飛）</button>
+            <button type="button" class="btn btn-secondary" id="era-btn-1900" onclick="setEra('1900')">1900 年代（工廠與電車）</button>
+          </div>
+
+          <div class="city-vs-rural" aria-live="polite">
+            <div class="panel-city">
+              <span class="tag-chip tag-chip-teal" id="era-city-badge">上海租界・1840s</span>
+              <h4 id="era-city-title" style="margin: var(--space-sm) 0 var(--space-xs); font-size:1.05rem;">外國僑民剛進駐，華洋雜居起衝突</h4>
+              <p id="era-city-text" style="margin:0; font-size:0.92rem;">
+                1843 年上海開埠、1845 年畫出英租界；1846 年英國人成立跑馬總會。上海孩童好奇地爬上屋頂偷看洋人刷牙、喝牛奶、啃麵包；雙方生活習慣差異極大。
+              </p>
+            </div>
+
+            <div class="panel-rural">
+              <span class="tag-chip" id="era-rural-badge">內陸鄉村・1840s</span>
+              <h4 id="era-rural-title" style="margin: var(--space-sm) 0 var(--space-xs); font-size:1.05rem;">日出而作，傳統宗族秩序穩固</h4>
+              <p id="era-rural-text" style="margin:0; font-size:0.92rem;">
+                以農業生產為主，飲水挑井河、夜晚點油燈，沒有見過西洋人，家族仍嚴格遵守孝道與男主外、女主內的傳統分工。
+              </p>
+            </div>
+          </div>
+
+          <div class="gap-meter">
+            <div style="display:flex;justify-content:space-between;font-size:0.875rem;font-weight:600;">
+              <span>城市現代化程度（自來水／電力／交通／新思想）</span>
+              <span id="era-city-pct" style="font-family:var(--font-mono);color:var(--data-1);">25%</span>
+            </div>
+            <div class="meter-track"><div class="meter-fill" id="era-city-bar" style="width:25%;"></div></div>
+
+            <div style="display:flex;justify-content:space-between;font-size:0.875rem;font-weight:600;margin-top:var(--space-sm);">
+              <span>多數鄉村生活改變幅度（城鄉落差指標）</span>
+              <span id="era-rural-pct" style="font-family:var(--font-mono);color:var(--data-4);">5%</span>
+            </div>
+            <div class="meter-track"><div class="meter-fill meter-fill-rural" id="era-rural-bar" style="width:5%;"></div></div>
+            <p id="era-gap-note" style="margin: var(--space-sm) 0 0; font-size:0.88rem; color:var(--on-surface-variant);">
+              費曼觀察：剛開港時城鄉落差還不明顯，真正的拉大發生在現代化設施與外資工廠進駐之後。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 02: URBAN LIFE & NEW MEDIA ==================== -->
+    <section id="sec-2" class="section-reveal" aria-labelledby="sec-2-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">02</span>
+          <span class="dossier-meta">FEYNMAN STEP 2A // URBAN LIFE &amp; NEW MEDIA</span>
+        </div>
+        <span class="tag-chip">食衣住行育樂 ＋ 知識傳播</span>
+      </div>
+
+      <h2 id="sec-2-heading" class="section-title">摩登上海的六張日常切片：當「用洋貨」變成潮流，當報紙變成改革引擎</h2>
+      <p class="section-deck">
+        別只記「食衣住行育樂」六個字，點開每張卡片底下的「當時人的真實反應」，你會看見新舊文化撞擊的火花。
+      </p>
+
+      <!-- 6 Facets exposed in scroll flow -->
+      <div class="card-grid-3" style="margin-bottom: var(--space-xl);">
+        <article class="facet-card">
+          <div class="facet-header">
+            <h3 class="facet-title">1. 現代化設施</h3>
+            <span class="tag-chip tag-chip-teal">水・電・話・車</span>
+          </div>
+          <p style="margin:0;font-size:0.94rem;">
+            <strong>1880</strong> 年輪船招商局架設第一條電話線（租機費高達 150 大洋）；<strong>1882</strong> 年電廠亮起電燈（比東京早 5 年）；<strong>1883</strong> 年自來水廠完工，沿街設四尺高鐵桶供水；<strong>1908</strong> 年有軌電車通車。
+          </p>
+          <div class="reaction-toggle">
+            <button type="button" class="btn btn-secondary" style="width:100%;" onclick="toggleFacet(this, 'facet-1')">看當時人的驚訝反應</button>
+            <div class="reaction-answer" id="facet-1" hidden>
+              有識之士讚美電燈是「奇異的自來月」、「不落的月亮」；但保守民眾害怕是「雷公電母之光」，甚至擔心收集閃電會遭天譴！
+            </div>
+          </div>
+        </article>
+
+        <article class="facet-card">
+          <div class="facet-header">
+            <h3 class="facet-title">2. 建築與空間</h3>
+            <span class="tag-chip tag-chip-teal">洋樓與公園</span>
+          </div>
+          <p style="margin:0;font-size:0.94rem;">
+            傳統院落旁蓋起巴洛克、哥德式花園別墅，以及鐘塔、教堂與銀行大樓。<strong>1868</strong> 年完工的外灘「公家花園」則是中國最早的公共公園。
+          </p>
+          <div class="reaction-toggle">
+            <button type="button" class="btn btn-secondary" style="width:100%;" onclick="toggleFacet(this, 'facet-2')">看當時的不平等爭議</button>
+            <div class="reaction-answer" id="facet-2" hidden>
+              外灘花園起初只准洋人進入！直到 1886 年華人抗議後，才開放憑商業團體發的門券入園，1928 年才真正全面對華人開放。
+            </div>
+          </div>
+        </article>
+
+        <article class="facet-card">
+          <div class="facet-header">
+            <h3 class="facet-title">3. 飲食新風氣</h3>
+            <span class="tag-chip tag-chip-teal">西餐與咖啡</span>
+          </div>
+          <p style="margin:0;font-size:0.94rem;">
+            四馬路的「一品香」等番菜館端出炸板魚、芥辣雞飯、牛奶與咖啡。後來留學生回國，專業咖啡店更成為青年談戀愛、知識分子談理想的社交客廳。
+          </p>
+          <div class="reaction-toggle">
+            <button type="button" class="btn btn-secondary" style="width:100%;" onclick="toggleFacet(this, 'facet-3')">為什麼咖啡館這麼重要？</button>
+            <div class="reaction-answer" id="facet-3" hidden>
+              吃西餐、喝咖啡不只是味覺嚐鮮，更像今天的「文青咖啡廳」——它創造了超越傳統宗族的公共社交與討論時局空間！
+            </div>
+          </div>
+        </article>
+
+        <article class="facet-card">
+          <div class="facet-header">
+            <h3 class="facet-title">4. 服飾與消費</h3>
+            <span class="tag-chip tag-chip-teal">時尚與身分</span>
+          </div>
+          <p style="margin:0;font-size:0.94rem;">
+            西服、洋裝逐漸進入街頭，街上充斥相機、留聲機、電影、洗衣粉等進口品。使用「洋貨」成了時髦與社會身分地位的象徵。
+          </p>
+          <div class="reaction-toggle">
+            <button type="button" class="btn btn-secondary" style="width:100%;" onclick="toggleFacet(this, 'facet-4')">這帶來什麼深層改變？</button>
+            <div class="reaction-answer" id="facet-4" hidden>
+              不只是換衣服而已，而是整個社會的「審美觀」與消費習慣都在向西方靠攏，外來商品徹底改變了日常秩序。
+            </div>
+          </div>
+        </article>
+
+        <article class="facet-card">
+          <div class="facet-header">
+            <h3 class="facet-title">5. 休閒新娛樂</h3>
+            <span class="tag-chip tag-chip-teal">賽馬與馬路</span>
+          </div>
+          <p style="margin:0;font-size:0.94rem;">
+            英國人把賽馬引進上海並發行馬票，每年春秋兩季盛大登場，連蘇州、杭州市民都專程來看，甚至曾把臨時看臺擠塌！
+          </p>
+          <div class="reaction-toggle">
+            <button type="button" class="btn btn-secondary" style="width:100%;" onclick="toggleFacet(this, 'facet-5')">冷知識：「馬路」怎麼來的？</button>
+            <div class="reaction-answer" id="facet-5" hidden>
+              跑馬場最初跑道太短，跑馬總會在出口另築一條用來遛馬與賽馬的道路，大家叫它「馬路」——後來就變成全上海道路的通稱！
+            </div>
+          </div>
+        </article>
+
+        <article class="facet-card">
+          <div class="facet-header">
+            <h3 class="facet-title">6. 就業與移民</h3>
+            <span class="tag-chip tag-chip-teal">外資設廠</span>
+          </div>
+          <p style="margin:0;font-size:0.94rem;">
+            甲午戰後各國依最惠國待遇在通商口岸設廠（紡織、造船、食品等），工作機會暴增，吸引數十萬鄉村人口湧入上海成為工人階級。
+          </p>
+          <div class="reaction-toggle">
+            <button type="button" class="btn btn-secondary" style="width:100%;" onclick="toggleFacet(this, 'facet-6')">注意臺灣的對照時間點</button>
+            <div class="reaction-answer" id="facet-6" hidden>
+              別搞混囉！中國是開港通商後的晚清（19 世紀末）在通商口岸出現西式生活；而<strong>臺灣</strong>出現類似現代化生活與放足運動，主要是在<strong>日治時期</strong>！
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- New Media Comparison: 万国公报 vs 新民丛报 -->
+      <div class="briefing-table-wrap" style="margin-bottom: var(--space-lg);">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--space-sm);margin-bottom:var(--space-sm);">
+          <h3 style="margin:0;">新媒體雙雄：為什麼租界報紙成了政治革新的火車頭？</h3>
+          <span class="tag-chip">費曼拆解：晚清的「科普頻道」與「海外政論台」</span>
+        </div>
+        <p style="margin:0 0 var(--space-md);font-size:0.95rem;color:var(--on-surface-variant);">
+          租界有領事裁判權保護，清廷管不到裡面的報社，上海因此成了當時言論最自由的辦報基地。
+        </p>
+        <table class="briefing-table">
+          <thead>
+            <tr>
+              <th>代表刊物</th>
+              <th>創辦人與起點</th>
+              <th>費曼白話類比</th>
+              <th>內容轉折與歷史影響</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>《萬國公報》</strong><br><span style="font-size:0.85rem;color:var(--on-surface-variant);">原名《教會新報》</span></td>
+              <td>美國傳教士<strong>林樂知</strong><br>1868 創刊・1874 改名</td>
+              <td><strong>「世界新知科普＋外國民主介紹號」</strong></td>
+              <td>初期只談傳教沒人看，後來改登各國地理、科學、西方議會制度與時事評論，獲稱「<strong>西學新知之總薈</strong>」。甲午戰後大賣，連李鴻章、張之洞都長期訂閱。</td>
+            </tr>
+            <tr>
+              <td><strong>《新民叢報》</strong></td>
+              <td><strong>梁啟超</strong><br>1902 年創於日本橫濱</td>
+              <td><strong>「戊戌政變流亡者的海外時事直播間」</strong></td>
+              <td>介紹古今中外政治經濟，初期力推變法維新、抨擊慈禧與守舊派；1903 年後堅持「立憲保皇」、反對革命。讓改革思想快速獲得民眾支持。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Quick Feynman Check #1 -->
+      <div class="quiz-card" id="quick-check-1">
+        <span class="tag-chip tag-chip-teal">費曼即時提問 01</span>
+        <h3 style="margin-top:var(--space-sm);">如果你穿越到 1903 年的上海，翻開最新一期的《新民叢報》，你最可能讀到什麼內容？</h3>
+        <div class="option-list">
+          <button type="button" class="btn option-btn" onclick="answerQuickCheck(1, 'A', false)">A. 全篇用白話文讚美慈禧太后英明，呼籲大家嚴守三從四德</button>
+          <button type="button" class="btn option-btn" onclick="answerQuickCheck(1, 'B', true)">B. 批評清廷守舊派阻礙改革，介紹西方政治制度並主張變法與君主立憲</button>
+          <button type="button" class="btn option-btn" onclick="answerQuickCheck(1, 'C', false)">C. 美國傳教士林樂知親自撰寫聖經教義，完全不討論中國時政</button>
+        </div>
+        <div class="feedback-box" id="qc-feedback-1" hidden aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 03: FAMILY, WOMEN & QIU JIN ==================== -->
+    <section id="sec-3" class="section-reveal" aria-labelledby="sec-3-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">03</span>
+          <span class="dossier-meta">FEYNMAN STEP 2B // FAMILY &amp; WOMEN'S ROLES</span>
+        </div>
+        <span class="tag-chip">必考陷阱：一樣叫女生讀書，動機哪裡不同？</span>
+      </div>
+
+      <h2 id="sec-3-heading" class="section-title">家族與婦女角色大翻轉：從「三從四德的影子」到「拿著書本上街的革命者」</h2>
+      <p class="section-deck">
+        理解傳統婦女為什麼受困，關鍵不在背誦「三從四德」四個字，而是看懂這套規範如何和「纏足」一起把女性鎖在家族裡面。
+      </p>
+
+      <!-- Traditional constraints explained plainly -->
+      <div class="split-equal" style="margin-bottom: var(--space-lg);">
+        <article class="figure-card">
+          <span class="tag-chip">傳統規範拆解</span>
+          <h3 style="margin-top:var(--space-sm);">家族裡的「隱形繩索」：三從四德 ＋ 纏足</h3>
+          <p style="margin:0 0 var(--space-sm);">
+            傳統中國是父權社會，強調「男主外、女主內」與「女子無才便是德」：
+          </p>
+          <ul style="margin:0;padding-left:1.25rem;display:grid;gap:var(--space-xs);">
+            <li><strong>三從</strong>：未嫁從父、出嫁從夫、夫死從子——人生每個階段都像附屬品，連婚姻都得聽「父母之命、媒妁之言」。</li>
+            <li><strong>四德</strong>：婦德、婦言、婦容、婦功（重視品德溫順與針線活，不鼓勵讀書識字）。</li>
+            <li><strong>纏足（漢人習俗，滿人不纏足）</strong>：每天緊纏兩次，讓女性步履艱難、難以遠行或獨立謀生，與「三從四德」互相呼應，把女性留在內宅相夫教子。</li>
+          </ul>
+        </article>
+
+        <article class="figure-card analogy-card">
+          <span class="tag-chip tag-chip-teal">費曼對比類比：球隊教練 vs 人權律師</span>
+          <h3 style="margin-top:var(--space-sm);">同樣喊「廢纏足、興女學」，中西動機大不同！</h3>
+          <p style="margin:0 0 var(--space-sm);">
+            這是八年級段考與會考最愛考的核心比較，用兩個角色一次記牢：
+          </p>
+          <ul style="margin:0;padding-left:1.25rem;display:grid;gap:var(--space-xs);">
+            <li><strong>西方傳教士（人權律師視角）</strong>：例如林樂知、麥高溫。認為上帝造人男女雙足皆天然完整（成立「天足會」、「戒纏足會」），女生本來就該擁有受教權與尊嚴，與男生平起平坐。</li>
+            <li><strong>清末知識分子（國家隊教練視角）</strong>：例如康有為、梁啟超。國家快滅亡了！他們主張解纏足、興女學，是為了「<strong>保國強種</strong>」——希望媽媽身體健康才能生強壯士兵、受教育才能當「賢妻良母」啟蒙下一代並自己賺錢（「生利者」），出發點是救國，而非真正的男女平權。</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Interactive Viewpoint Classifier -->
+      <div class="figure-card" style="margin-bottom: var(--space-xl);" id="viewpoint-classifier">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-sm);margin-bottom:var(--space-sm);">
+          <h3 style="margin:0;">互動診斷台：這段史料背後的立場是「保國強種」還是「天賦女權」？</h3>
+          <span class="dossier-meta-zh" id="classify-score-label">已判斷 0 / 3 則</span>
+        </div>
+        <p style="margin:0 0 var(--space-md);font-size:0.9375rem;color:var(--on-surface-variant);">
+          讀完下面三句改寫自晚清真實文獻的話，按下你判斷的立場標籤，測試自己有沒有抓準中西觀點的差異。
+        </p>
+
+        <div class="classify-row">
+          <div>
+            <span class="index-num">QUOTE 01</span>
+            <p style="margin:var(--space-xs) 0 0;font-weight:500;">
+              「國家之所以積弱，根本原因就是中國婦女多半不受教育，只會花錢卻無法靠自己工作養活家庭，也教不好下一代！」
+            </p>
+            <div id="cls-fb-1" style="margin-top:var(--space-xs);font-size:0.88rem;" aria-live="polite"></div>
+          </div>
+          <div class="classify-actions">
+            <button type="button" class="btn btn-secondary" onclick="classifyQuote(1, 'nation')">保國強種（清末士人）</button>
+            <button type="button" class="btn btn-secondary" onclick="classifyQuote(1, 'rights')">天賦女權（西方／平權）</button>
+          </div>
+        </div>
+
+        <div class="classify-row">
+          <div>
+            <span class="index-num">QUOTE 02</span>
+            <p style="margin:var(--space-xs) 0 0;font-weight:500;">
+              「上帝造人的四肢與雙足，男女完全一樣！興辦女學能讓女子各展所長、成為有用之材，甚至可能比男人更優秀。」
+            </p>
+            <div id="cls-fb-2" style="margin-top:var(--space-xs);font-size:0.88rem;" aria-live="polite"></div>
+          </div>
+          <div class="classify-actions">
+            <button type="button" class="btn btn-secondary" onclick="classifyQuote(2, 'nation')">保國強種（清末士人）</button>
+            <button type="button" class="btn btn-secondary" onclick="classifyQuote(2, 'rights')">天賦女權（西方／平權）</button>
+          </div>
+        </div>
+
+        <div class="classify-row">
+          <div>
+            <span class="index-num">QUOTE 03</span>
+            <p style="margin:var(--space-xs) 0 0;font-weight:500;">
+              「纏足讓中國被世界各國嘲笑，而且母親身體虛弱，生出來的孩子也不夠強壯，這樣國家怎麼會有強健的士兵呢？」
+            </p>
+            <div id="cls-fb-3" style="margin-top:var(--space-xs);font-size:0.88rem;" aria-live="polite"></div>
+          </div>
+          <div class="classify-actions">
+            <button type="button" class="btn btn-secondary" onclick="classifyQuote(3, 'nation')">保國強種（清末士人）</button>
+            <button type="button" class="btn btn-secondary" onclick="classifyQuote(3, 'rights')">天賦女權（西方／平權）</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Qiu Jin's 3 Crossroads -->
+      <div class="aside-box" style="margin-bottom: var(--space-lg);">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+          <div>
+            <span class="tag-chip tag-chip-teal">代表人物實境推演</span>
+            <h3 style="margin: var(--space-xs) 0 0;">秋瑾的三次人生存檔點（1875–1907）</h3>
+          </div>
+          <span class="dossier-meta-zh">別號「競雄」（不讓鬚眉）、鑑湖女俠</span>
+        </div>
+        <p style="margin: var(--space-sm) 0 0; font-size:0.95rem;">
+          秋瑾出身福建廈門官宦世家，幼年學騎馬擊劍、喜歡《劍俠傳》，也學過刺繡並奉父母之命結婚。但她面對三次人生路口，每次都做了震驚當時社會的決定——換作你站在 1900 年代，會怎麼選？
+        </p>
+      </div>
+
+      <div class="qiujin-stage">
+        <!-- Crossroads 1 -->
+        <article class="dilemma-card">
+          <span class="index-num">CROSSROADS 01 // 1904 年・北京</span>
+          <h4 style="margin:var(--space-xs) 0;font-size:1.1rem;">第一次抉擇：丈夫嫖賭又施暴，是否離開婚姻？</h4>
+          <p style="margin:0;font-size:0.94rem;">
+            婚後丈夫王廷鈞志趣不合，中秋夜遭丈夫邀嫖賭還被家暴；秋瑾開始結交進步友人、愛讀梁啟超《新民叢報》。此時若想赴日本留學，必須離開家庭與年幼兒女。
+          </p>
+          <div class="dilemma-choices">
+            <button type="button" class="btn btn-secondary" id="qj-1-stay" onclick="chooseQiuJin(1, 'stay')">
+              選項 A：為了安穩與名聲，留在王家忍耐
+            </button>
+            <button type="button" class="btn btn-secondary" id="qj-1-go" onclick="chooseQiuJin(1, 'go')">
+              選項 B：變賣首飾籌錢，隻身赴日本留學
+            </button>
+          </div>
+          <div class="choice-outcome" id="qj-outcome-1" hidden aria-live="polite"></div>
+        </article>
+
+        <!-- Crossroads 2 -->
+        <article class="dilemma-card">
+          <span class="index-num">CROSSROADS 02 // 1906–1907 年・東京與上海</span>
+          <h4 style="margin:var(--space-xs) 0;font-size:1.1rem;">第二次抉擇：單純當女教師，還是投身反清革命？</h4>
+          <p style="margin:0;font-size:0.94rem;">
+            留日期間目睹清廷腐敗與列強侵略，秋瑾深感女子必須經濟獨立、與男子共救國家。當時女學生多負責後援或看護，或者安穩回國教書。
+          </p>
+          <div class="dilemma-choices">
+            <button type="button" class="btn btn-secondary" id="qj-2-teach" onclick="chooseQiuJin(2, 'teach')">
+              選項 A：不碰危險政治，專心在女校教書
+            </button>
+            <button type="button" class="btn btn-secondary" id="qj-2-rev" onclick="chooseQiuJin(2, 'rev')">
+              選項 B：加入同盟會、辦《中國女報》並策畫起義
+            </button>
+          </div>
+          <div class="choice-outcome" id="qj-outcome-2" hidden aria-live="polite"></div>
+        </article>
+
+        <!-- Crossroads 3 -->
+        <article class="dilemma-card">
+          <span class="index-num">CROSSROADS 03 // 1907 年 7 月・紹興大通學堂</span>
+          <h4 style="margin:var(--space-xs) 0;font-size:1.1rem;">第三次抉擇：同伴徐錫麟起義失敗被殺，逃不逃？</h4>
+          <p style="margin:0;font-size:0.94rem;">
+            秋瑾與徐錫麟共組「光復軍」，事洩後徐提前起義失敗遇害，清兵即將包圍大通學堂。親友勸秋瑾立刻逃離紹興避風頭。
+          </p>
+          <div class="dilemma-choices">
+            <button type="button" class="btn btn-secondary" id="qj-3-flee" onclick="chooseQiuJin(3, 'flee')">
+              選項 A：先撤退保命，日後再找機會東山再起
+            </button>
+            <button type="button" class="btn btn-secondary" id="qj-3-sacrifice" onclick="chooseQiuJin(3, 'sacrifice')">
+              選項 B：拒絕離開，坦然面對被捕與犧牲
+            </button>
+          </div>
+          <div class="choice-outcome" id="qj-outcome-3" hidden aria-live="polite"></div>
+        </article>
+      </div>
+
+      <!-- Contrast note from textbook after-reading -->
+      <div class="figure-card" style="margin-top: var(--space-lg); border-left: 4px solid var(--secondary);">
+        <span class="tag-chip tag-chip-teal">課後閱讀延伸・真實社會壓力</span>
+        <h3 style="margin-top: var(--space-xs);">走出家庭之後，社會就全部拍手嗎？「女學生的出現」</h3>
+        <p style="margin:0;">
+          從 1844 年傳教士在寧波辦女學、1890 年林樂知開辦中西女塾，到 1898 年中國人自辦經正女學、蔡元培創辦愛國女學，女性開始進工廠工作（十九世紀末上海工廠女工）、投身教育與新聞業，甚至留日參與革命（如辛亥期間活躍、1912 年衝上主席臺質問宋教仁爭取男女平權的<strong>唐群英</strong>）。<br>
+          但矛盾的是：許多男性知識分子開始焦慮，報紙上出現批評女學生「追逐時髦、行為不夠自愛」的文章——這恰恰證明女性透過教育，正一步步掙脫「只能在家當賢妻良母」的框架，在社會上取得前所未有的自由與地位！
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 04: EXAM DETECTIVE & FEYNMAN STUDIO ==================== -->
+    <section id="sec-4" class="section-reveal" aria-labelledby="sec-4-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">04</span>
+          <span class="dossier-meta">FEYNMAN STEPS 3 &amp; 4 // EXAM DETECTIVE &amp; TEACH-BACK</span>
+        </div>
+        <span class="tag-chip">檢核學習盲點 ＋ 白話輸出挑戰</span>
+      </div>
+
+      <h2 id="sec-4-heading" class="section-title">費曼第三、四步：用歷屆會考題抓盲點，再換你當小老師講給別人聽</h2>
+      <p class="section-deck">
+        費曼說：「如果你沒辦法用簡單的話解釋清楚，代表你還沒真正搞懂。」先破解 5 題會考真題情境，再到下方輸出台完成你的白話筆記。
+      </p>
+
+      <!-- Part A: 5 Real CAP Exam Questions -->
+      <div class="quiz-card" style="margin-bottom: var(--space-xl);">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-sm);border-bottom:1px solid var(--outline-variant);padding-bottom:var(--space-sm);margin-bottom:var(--space-md);">
+          <div>
+            <span class="tag-chip">會考偵錯實戰（取材自 111–114 年國中教育會考）</span>
+            <h3 style="margin: var(--space-xs) 0 0;" id="exam-q-progress">第 1 題／共 5 題</h3>
+          </div>
+          <div style="display:flex;gap:var(--space-xs);" id="exam-nav-dots"></div>
+        </div>
+
+        <p id="exam-q-source" class="dossier-meta" style="margin:0 0 var(--space-xs);"></p>
+        <p id="exam-q-stem" style="font-size:1.05rem;font-weight:600;margin:0 0 var(--space-md);"></p>
+        <div id="exam-q-extra" style="margin-bottom:var(--space-md);"></div>
+        <div class="option-list" id="exam-q-options"></div>
+        <div class="feedback-box" id="exam-q-feedback" hidden aria-live="polite"></div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:var(--space-lg);padding-top:var(--space-md);border-top:1px solid var(--outline-variant);">
+          <button type="button" class="btn btn-secondary" id="exam-prev-btn" onclick="moveExamQuestion(-1)">上一題</button>
+          <button type="button" class="btn btn-primary" id="exam-next-btn" onclick="moveExamQuestion(1)">下一題</button>
+        </div>
+      </div>
+
+      <!-- Part B: Feynman Teach-Back Studio -->
+      <div class="studio-panel" id="feynman-studio">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-sm);margin-bottom:var(--space-md);">
+          <div>
+            <span class="dossier-pill">費曼輸出台 // TEACH-BACK STUDIO</span>
+            <h3 style="margin: var(--space-xs) 0 0;">最後一關：講給沒學過這一課的小六學弟妹聽！</h3>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="exportFeynmanNotes()">
+            <i data-lucide="download" style="width:16px;height:16px;" aria-hidden="true"></i>
+            匯出費曼筆記 (.txt)
+          </button>
+        </div>
+
+        <div class="field-group">
+          <label for="feynman-topic-select" class="field-label">1. 選擇你要挑戰解說的歷史核心題目：</label>
+          <select id="feynman-topic-select" class="select-control" onchange="changeFeynmanTopic(this.value)">
+            <option value="city">題目 A：為什麼電燈、自來水跟西餐會先出現在上海，內陸鄉村卻還是老樣子？</option>
+            <option value="women">題目 B：梁啟超跟西方傳教士都叫女生讀書、別纏足，他們腦中想的哪裡不一樣？</option>
+            <option value="qiujin">題目 C：為什麼秋瑾被稱為晚清「新女性」代表？她跟傳統婦女差在哪？</option>
+          </select>
+        </div>
+
+        <div style="margin-bottom:var(--space-xs);font-weight:700;font-size:0.9375rem;">
+          2. 點擊「概念詞磚」當提示（點一下就能插入你的解說草稿中，記得用白話串起來）：
+        </div>
+        <div class="brick-bar" id="feynman-bricks"></div>
+
+        <div class="field-group">
+          <label for="feynman-draft-input" class="field-label">3. 寫下你的白話解說（建議 40 字以上，試著包含「因為／所以」跟一個生活比喻）：</label>
+          <textarea id="feynman-draft-input" class="textarea-control" oninput="onFeynmanDraftInput()" placeholder="試著這樣開頭：想像一下，清廷簽完《南京條約》後，就像把家裡大門打開……"></textarea>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:var(--space-sm);align-items:center;">
+          <button type="button" class="btn btn-gold" onclick="evaluateFeynmanDraft()">
+            <i data-lucide="check-circle" style="width:16px;height:16px;" aria-hidden="true"></i>
+            啟動費曼小老師健檢＆儲存
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="toggleModelAnswer()">
+            偷看費曼滿分示範講稿
+          </button>
+          <span id="feynman-save-msg" style="font-size:0.875rem;color:var(--on-surface-variant);" aria-live="polite"></span>
+        </div>
+
+        <div class="check-grid" id="feynman-check-result" hidden aria-live="polite"></div>
+
+        <div class="aside-box" id="feynman-model-box" hidden style="margin-top:var(--space-md);">
+          <span class="tag-chip tag-chip-teal">費曼示範講稿（對照看看少了哪塊拼圖）</span>
+          <p id="feynman-model-text" style="margin: var(--space-sm) 0 0;"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SOURCES FOOTER ==================== -->
+    <footer class="sources-footer">
+      <div>
+        <strong>教材與設計依據</strong>：內容取材自康軒國中歷史 2 上備課用書〈第 6 課 晚清的社會文化變遷〉（含課文重點、上海租界與《萬國公報》補充資料、傳教士眼中的纏足、秋瑾的選擇、女學生的出現及 111–114 年歷屆會考解析），並結合費曼學習法（概念拆解、生活類比、抓出盲點、白話輸出）進行結構設計。
+      </div>
+      <div>
+        <span>適用對象：國中八年級（zh-TW）</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* ==================== DATA ==================== */
+    const PORT_DATA = {
+      shanghai: {
+        title: `上海（1842 開放・1845 設首座租界）`,
+        desc: `中國第一個設立租界的城市，先有英、法、美租界，1863 年英美合併為「公共租界」。因交通便利、商業發達，最早引進自來水、電燈、電車與西式公園，成為晚清融合中西文化的龍頭城市。`
+      },
+      guangzhou: {
+        title: `廣州（清初唯一通商口岸 → 1842 五口之一）`,
+        desc: `在《南京條約》之前，清廷只允許廣州一地對外通商。開港後也是重要港口，但因上海位置居中、航運發達且租界規模最大，後來現代化光芒逐漸被上海超越。`
+      },
+      ningbo: {
+        title: `寧波（1842 五口之一・中國女學起點）`,
+        desc: `1844 年英國東方婦女教育促進會的女傳教士奧爾德賽在此成立女子學校，免費提供就讀，教授中英文、算術、地理與刺繡，是中國女子教育的開端！`
+      },
+      fuzhou: {
+        title: `福州（1842 五口之一・教會女學重鎮）`,
+        desc: `開港通商後外人與傳教士進駐，此地設立如福州英語女子宣教學校等新式女學，逐步將西方女子受教與放足觀念帶入地方社會。`
+      },
+      xiamen: {
+        title: `廈門（1842 五口之一・秋瑾出生地）`,
+        desc: `因較早開港接觸西方文化，秋瑾 1875 年在此出生，兄妹同讀家塾、從小視野開闊。同時英國傳教士麥高溫夫婦也曾在此聽見女孩纏足哭聲，日後大力推動「天足會」。`
+      },
+      tianjin: {
+        title: `天津（1860 年後多國設立租界）`,
+        desc: `繼上海之後的重要北方租界城市（1860–1945），英、法、美、德等國相繼設租界，擁有行政自治與治外法權，直到二戰勝利後於 1945 年完全收回。`
+      },
+      hankou: {
+        title: `漢口（長江中游重要租界商埠）`,
+        desc: `位於今武漢市，1858《天津條約》開放後陸續設有英、俄、法、德、日等國租界，將西方商貿與市政影響帶進內陸長江流域。`
+      },
+      taiwan: {
+        title: `臺灣（淡水・雞籠・安平・打狗）`,
+        desc: `1858/1860 年開港後，臺灣也迎來西方傳教士辦女學（如淡水女學堂）。但注意會考常考的差異：臺灣普及西式現代設施、喝咖啡與放足外出工作，主要是到了「日治時期」才大量出現！`
+      }
+    };
+
+    const ERA_DATA = {
+      '1840': {
+        cityBadge: `上海租界・1840 年代`,
+        cityTitle: `外國僑民剛進駐，華洋雜居起衝突`,
+        cityText: `1843 年上海開埠、1845 年畫出英租界；1846 年英國人成立跑馬總會。上海孩童好奇地爬上屋頂偷看洋人刷牙、喝牛奶、啃麵包；雙方語言不通、衛生與生活習慣差異極大。`,
+        ruralBadge: `內陸鄉村・1840 年代`,
+        ruralTitle: `日出而作，傳統宗族秩序穩固`,
+        ruralText: `以農業生產為主，飲水挑井河、夜晚點油燈，絕大多數人沒見過西洋人，家族仍嚴格遵守孝道與男主外、女主內的傳統分工。`,
+        cityPct: 25,
+        ruralPct: 5,
+        gapNote: `費曼觀察：1840 年代剛開港時，上海只是出現外國商人與跑馬場，城鄉生活差距才剛剛萌芽。`
+      },
+      '1880': {
+        cityBadge: `上海租界・1880 年代`,
+        cityTitle: `電燈、自來水、電話連環登場，新媒體大爆發`,
+        cityText: `1880 年出現第一條電話線；1882 年申光電氣公司點亮弧光電燈；1883 年自來水廠完工；1886 年外灘花園憑券對華人開放。吃西餐、喝咖啡成了時髦生活，《萬國公報》大量傳播西學。`,
+        ruralBadge: `內陸鄉村・1880 年代`,
+        ruralTitle: `依舊挑水點油燈，多數人未受新式教育`,
+        ruralText: `自來水與電燈僅限租界與少數通商城市，內陸農村仍然維持傳統作息、井水照明與纏足舊俗，兩個世界開始越走越遠。`,
+        cityPct: 68,
+        ruralPct: 10,
+        gapNote: `費曼觀察：現代化設施集中在外國租界，讓上海一腳跨進 20 世紀，內陸卻停在傳統農業時代——這就是「城鄉差距擴大」的關鍵轉折！`
+      },
+      '1900': {
+        cityBadge: `上海租界・1900 年代`,
+        cityTitle: `外資設廠吸納幾十萬勞工，電車通車、女權覺醒`,
+        cityText: `甲午戰後外資大量設廠，吸引鄉村人口移入（工人數達數十萬）；1908 年有軌電車通車；1902 年《新民叢報》熱議立憲改革；女學堂林立，1907 年秋瑾也在上海創辦《中國女報》。`,
+        ruralBadge: `內陸鄉村・1900 年代`,
+        ruralTitle: `年輕勞力往都市移動，舊禮教阻力仍大`,
+        ruralText: `雖然維新與放足風聲偶爾傳入，但農村大家族仍維持傳統婚姻與保守觀念，想尋找新工作或突破束縛的年輕人，紛紛離鄉前往通商都市。`,
+        cityPct: 92,
+        ruralPct: 20,
+        gapNote: `費曼觀察：這時期城市不只是設施比較新，更出現了「新的工作機會（工廠與女工）」與「新的政治／女權思潮」，全面衝擊舊社會！`
+      }
+    };
+
+    const CLASSIFY_FEEDBACK = {
+      1: {
+        answer: 'nation',
+        ok: `判斷正確！這是梁啟超在《變法通議》的典型「保國強種／富國強民」角度：把女子受教育看成減輕男子負擔（「生利者」）與教養下一代的方法。`,
+        err: `再看仔細一點！這句話重點不在「女性天生平等的人權」，而是責怪女子沒讀書「無法養家、教不好下一代、拖累國家」，屬於清末士人的「保國強種」觀點喔！`
+      },
+      2: {
+        answer: 'rights',
+        ok: `判斷正確！這是美國傳教士林樂知等人的「天賦人權／性別平等」視角：相信上帝造人男女相同，女性受教育是為了發揮自身才能、獲得應有尊重。`,
+        err: `再看一次關鍵字！「上帝造人男女一樣」、「勝過男人」、「成為有用之材」——這沒有扯到救國家或生士兵，而是單純站在女性自身權益出發，屬於西方「天賦女權」觀點！`
+      },
+      3: {
+        answer: 'nation',
+        ok: `判斷正確！這是康有為上奏〈請禁婦女裹足摺〉的核心論點：反對纏足是怕「被外國取笑」以及「沒有強健的士兵保衛國家」，標準的救亡圖存思維！`,
+        err: `小心陷阱！雖然這句話反對纏足，但理由是「國家被取笑」和「缺乏強健士兵」，還是站在國家強弱而非女性個人自由，所以是「保國強種派」喔！`
+      }
+    };
+
+    const QIUJIN_OUTCOMES = {
+      1: {
+        stay: `<strong>推演結果（非史實）：</strong>若留在王家，你可能保有表面上的富商少奶奶生活，但仍必須忍受丈夫的家暴與大家庭的勾心鬥角，難以施展抱負。<br><strong>秋瑾的真實選擇（選項 B）：</strong>1904 年 5 月，秋瑾對大哥說：「為人奴隸，何不自立？後日妹當可自食其力，何必為人之婦者？」她果斷變賣首飾隻身赴日留學，打破「出嫁從夫」的枷鎖！`,
+        go: `<strong>你與秋瑾做出了相同的決定！</strong>1904 年 5 月，秋瑾對大哥寫下：「為人奴隸，何不自立？」，變賣首飾隻身赴日留學（就讀國語講習所與實踐女學校）。<br><strong>代價與收穫：</strong>失去富商家庭的經濟靠山與年幼子女陪伴，卻換來開闊視野與自立人生。`
+      },
+      2: {
+        teach: `<strong>推演結果（非史實）：</strong>安穩教書能避開清廷追捕，但秋瑾目睹八國聯軍與清廷腐敗後，不願只當溫和的旁觀者。<br><strong>秋瑾的真實選擇（選項 B）：</strong>1906 年加入孫中山創立的同盟會（首位女性黨員），穿西裝被稱「男裝的美人」；1907 年在上海創辦《中國女報》並主持大通學堂，成為少數直接策畫與領導起義的女性！`,
+        rev: `<strong>這是秋瑾的真實道路！</strong>1906 年她加入同盟會，成為第一位女性黨員，常著西裝自號「競雄」；1907 年在上海創辦《中國女報》鼓吹男女平等與自立，同時藉主持大通學堂暗中聯絡會黨準備推翻滿清。`
+      },
+      3: {
+        flee: `<strong>推演結果（非史實）：</strong>逃亡或許能保住性命，但許多原本觀望的民眾可能感受不到革命黨的決心。<br><strong>秋瑾的真實選擇（選項 B）：</strong>秋瑾拒絕離開紹興，認為「革命要流血才會成功」。被捕受審時，為保護同志僅寫下「秋風秋雨愁煞人」七字，1907 年 7 月 15 日從容就義（年 31 歲），輿論因此強烈痛罵清廷暴行，反替革命推波助瀾！`,
+        sacrifice: `<strong>這是秋瑾留給歷史的最後身影！</strong>得知徐錫麟遇害後，秋瑾拒絕逃亡，直言「革命要流血才會成功」。被捕後為保護同志不吐露半字，僅寫下「秋風秋雨愁煞人」，31 歲殉國。她的犧牲震撼全國輿論，加速了清朝統治的動搖。`
+      }
+    };
+
+    const EXAM_QUESTIONS = [
+      {
+        source: `改編自 113 年國中教育會考第 38 題`,
+        stem: `「自來水管在租界內埋設，沿街每十數步設置四尺高的吸水鐵桶……法國租界的管理處設在萬安里，英國租界的管理處就設在儲水的水塔旁邊。管線外需要用水的居民也可以請水夫外送，每擔水收十文錢。」這段話最可能描寫下列哪個時空？`,
+        extra: ``,
+        options: [
+          { key: 'A', text: `A. 十八世紀初的北京`, correct: false },
+          { key: 'B', text: `B. 十八世紀末的廣州`, correct: false },
+          { key: 'C', text: `C. 十九世紀初的廈門`, correct: false },
+          { key: 'D', text: `D. 十九世紀末的上海`, correct: true }
+        ],
+        explanation: `<strong>費曼破案線索：</strong>抓出三個關鍵詞：「<strong>英國與法國租界</strong>」、「<strong>自來水管</strong>」、「<strong>沿街吸水鐵桶</strong>」。1842 年鴉片戰爭《南京條約》後才開港設租界，上海先有英美法租界（後英美合併與法租界並立），自來水廠則在 1883 年（十九世紀末）完工！前三項時間都太早，尚未出現租界與自來水。`
+      },
+      {
+        source: `改編自 111 年國中教育會考補考第 32 題`,
+        stem: `右方是某時期上海報刊的時事報導節錄：「一名日本軍官在本地去世，送葬隊伍由百餘名日本軍人吹奏哀樂，引導運棺馬車緩緩而行，最後由海軍將領和日本領事隨行。隊伍經過英國租界，往墓地而去。」這最可能是在描繪何時的情景？`,
+        extra: ``,
+        options: [
+          { key: 'A', text: `A. 十六世紀前期`, correct: false },
+          { key: 'B', text: `B. 十七世紀後期`, correct: false },
+          { key: 'C', text: `C. 十八世紀前期`, correct: false },
+          { key: 'D', text: `D. 十九世紀後期`, correct: true }
+        ],
+        explanation: `<strong>費曼破案線索：</strong>看見「<strong>上海報刊</strong>」、「<strong>英國租界</strong>」加上「<strong>日本軍官與領事</strong>」，代表上海已經開港通商並設立租界（1845 年後），而且日本也在明治維新後派駐軍官與領事來到上海——這一定發生在十九世紀後期（晚清）以後！`
+      },
+      {
+        source: `改編自 112 年國中教育會考第 5 題`,
+        stem: `清末一位知識分子感嘆：「今日多數的中國婦女終身只待在家中，不曾見過什麼人、沒去過其他城市而孤陋寡聞。這是因為現在還有毀壞人體的風俗，這項風俗沒有廢除，新式的女子學校就無法設立，是外國人眼中的笑柄。」文中的「風俗」最可能是下列何者？`,
+        extra: ``,
+        options: [
+          { key: 'A', text: `A. 自幼纏足`, correct: true },
+          { key: 'B', text: `B. 吸食鴉片`, correct: false },
+          { key: 'C', text: `C. 剃度出家`, correct: false },
+          { key: 'D', text: `D. 薙髮留辮`, correct: false }
+        ],
+        explanation: `<strong>費曼破案線索：</strong>把四個線索連起來：(1)只發生在「婦女」、(2)「毀壞人體」、(3)讓女生「終身待在家中無法外出上女學」、(4)「外國人眼中的笑柄」。吸食鴉片與薙髮留辮（滿族男子髮式）都不是阻礙女子出門設女學的婦女專屬習俗，答案就是「自幼纏足」。`
+      },
+      {
+        source: `改編自 114 年國中教育會考第 7 題`,
+        stem: `某位作家在一本書中，主張女性應當恢復六項自然權利（如下列清單）：一、入學之權利；二、交友之權利；三、營業之權利；四、掌握財產之權利；五、出入自由之權利；六、婚姻自由之權利。這種主張最可能與下列何者有關？`,
+        extra: ``,
+        options: [
+          { key: 'A', text: `A. 隋唐時期，西域民族風俗傳入中國`, correct: false },
+          { key: 'B', text: `B. 宋元時期，朱熹學術成就受到推崇`, correct: false },
+          { key: 'C', text: `C. 明末清初，中國引入西方科學知識`, correct: false },
+          { key: 'D', text: `D. 晚清時期，近代歐洲思潮傳入中國`, correct: true }
+        ],
+        explanation: `<strong>費曼破案線索：</strong>清單裡的「入學、婚姻自由、財產、出入自由」都是近代西方女權與啟蒙思想！明末清初耶穌會傳教士主要帶來天文曆法等科學知識，之後清朝又實施禁教；直到晚清開港通商後，近代歐洲的制度與女權思潮才大量傳入中國，動搖三從四德。`
+      },
+      {
+        source: `改編自 113 年國中教育會考第 30 題`,
+        stem: `清末某位知識分子主張：「本世紀女權的關鍵在於政治參與。我認為女子能成為議員，在海陸軍、財政與外交部門任職，更希望女子能被選舉為總統。必須以塑造男女平權的新國民為起點，追求組織新政權。」此人認為應採取何種作法來達成理想？`,
+        extra: ``,
+        options: [
+          { key: 'A', text: `A. 接受西域的胡人文化`, correct: false },
+          { key: 'B', text: `B. 維護傳統的皇帝制度`, correct: false },
+          { key: 'C', text: `C. 推翻清朝政府建立共和`, correct: true },
+          { key: 'D', text: `D. 效法日本推動君主立憲`, correct: false }
+        ],
+        explanation: `<strong>費曼破案線索：</strong>「<strong>女子能被選舉為總統</strong>」這七個字直接破案！只要還留著皇帝（不管是傳統帝制或日本式的君主立憲），國家元首就是世襲皇帝，不可能靠選舉產生「總統」。唯有推翻清朝建立「共和政體」，女子才有機會參選總統！`
+      }
+    ];
+
+    const FEYNMAN_TOPICS = {
+      city: {
+        bricks: [`南京條約／五口通商`, `上海租界（國中之國）`, `自來水・電燈・電車`, `外資工廠與就業機會`, `城鄉差距擴大`, `《萬國公報》／《新民叢報》`],
+        keywords: [`通商`, `租界`, `上海`, `外國`, `差距`, `鄉村`, `城市`, `設施`, `工廠`],
+        model: `想像一下，1842 年《南京條約》五口通商就像打開了五扇窗戶，外國人在上海劃出不受清廷管轄的「租界」（就像校內的獨立特區）。為了生活方便，外國人引進自來水、電燈、電車跟西餐，後來還開工廠吸引很多鄉下人來打工。因為這些新東西都集中在沿海大城，內陸鄉村還在點油燈種田，所以城市跟鄉村的生活差距就越拉越大！`
+      },
+      women: {
+        bricks: [`三從四德／纏足`, `西方傳教士（天足會）`, `天賦人權・男女平權`, `梁啟超／康有為`, `保國強種（賢妻良母）`, `救亡圖存`],
+        keywords: [`傳教士`, `平權`, `平等`, `上帝`, `人權`, `梁啟超`, `康有為`, `保國`, `強種`, `救國`, `下一代`],
+        model: `雖然西方傳教士跟梁啟超都反對纏足、鼓勵女生去上學，但他們心裡想的完全不同！傳教士覺得上帝造的雙腳男女一樣，女生天生就有權力讀書發揮才華（人權平等）；但梁啟超、康有為是因為國家快被列強欺負垮了，急著「保國強種」——希望媽媽沒纏足才生得出強壯小孩、讀過書才能教好下一代並減輕男生養家負擔，出發點還是為了救國，不是真正的男女平權。`
+      },
+      qiujin: {
+        bricks: [`傳統父母之命`, `離開婚姻赴日留學`, `經濟獨立・自立`, `同盟會／《中國女報》`, `反抗男尊女卑`, `為革命犧牲`],
+        keywords: [`婚姻`, `日本`, `留學`, `獨立`, `同盟會`, `革命`, `女報`, `平等`, `傳統`, `犧牲`],
+        model: `以前的女生被規定要纏足、守三從四德，嫁人後只能當老公與家族的附屬品。但秋瑾不甘心當「別人的奴隸」，當婚姻遇到家暴且志趣不合時，她勇敢離家變賣首飾去日本留學，靠自己獨立生活；後來更加入同盟會、辦《中國女報》主張男女平等，最後甚至為了推翻滿清的理想拒絕逃走而犧牲。她證明了女性也能像男子一樣自己做決定、參與國家大事！`
+      }
+    };
+
+    /* ==================== STATE ==================== */
+    let appState = {
+      selectedPort: 'shanghai',
+      selectedEra: '1840',
+      openedFacets: [],
+      quickCheck1: null,
+      classifiedQuotes: {},
+      qiuJinChoices: {},
+      examIndex: 0,
+      examAnswers: {},
+      feynmanTopic: 'city',
+      feynmanDrafts: {
+        city: '',
+        women: '',
+        qiujin: ''
+      },
+      feynmanSavedTopics: []
+    };
+
+    /* ==================== PERSISTENCE ==================== */
+    async function saveState() {
+      const badge = document.getElementById('saved-status-badge');
+      if (badge) badge.textContent = '儲存中…';
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+          if (badge) badge.textContent = '學習進度已同步儲存';
+        } else {
+          if (badge) badge.textContent = '本機瀏覽模式';
+        }
+      } catch (e) {
+        if (badge) badge.textContent = '暫存於本頁';
+      }
+    }
+
+    async function loadStateAndInit() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign({}, appState, saved);
+            if (!appState.feynmanDrafts) {
+              appState.feynmanDrafts = { city: '', women: '', qiujin: '' };
+            }
+          }
+        }
+      } catch (e) {
+        // Fallback to defaults safely
+      }
+
+      applyStateToUI();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    function applyStateToUI() {
+      selectPort(appState.selectedPort || 'shanghai', true);
+      setEra(appState.selectedEra || '1840', true);
+
+      // Restore opened facets
+      if (Array.isArray(appState.openedFacets)) {
+        appState.openedFacets.forEach(function (fid) {
+          const el = document.getElementById(fid);
+          if (el) el.hidden = false;
+        });
+      }
+
+      // Restore QuickCheck 1
+      if (appState.quickCheck1) {
+        renderQuickCheck1Feedback(appState.quickCheck1.choice, appState.quickCheck1.correct);
+      }
+
+      // Restore quote classifications
+      if (appState.classifiedQuotes) {
+        Object.keys(appState.classifiedQuotes).forEach(function (qNum) {
+          renderClassifyFeedback(Number(qNum), appState.classifiedQuotes[qNum]);
+        });
+      }
+
+      // Restore Qiu Jin choices
+      if (appState.qiuJinChoices) {
+        Object.keys(appState.qiuJinChoices).forEach(function (step) {
+          renderQiuJinOutcome(Number(step), appState.qiuJinChoices[step]);
+        });
+      }
+
+      // Restore Exam Question
+      renderExamQuestion();
+
+      // Restore Feynman Studio
+      const sel = document.getElementById('feynman-topic-select');
+      if (sel) sel.value = appState.feynmanTopic || 'city';
+      renderFeynmanTopic(appState.feynmanTopic || 'city');
+
+      updateHUD();
+    }
+
+    /* ==================== NAVIGATION & HUD ==================== */
+    function jumpToSection(id) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function updateHUD() {
+      const step1Done = appState.selectedEra !== '1840' || appState.selectedPort !== 'shanghai';
+      const step2Done = (appState.openedFacets && appState.openedFacets.length >= 2) || Boolean(appState.quickCheck1);
+      const step3Done = (Object.keys(appState.classifiedQuotes || {}).length >= 2) || (Object.keys(appState.qiuJinChoices || {}).length >= 2);
+      const step4Done = (Object.keys(appState.examAnswers || {}).length >= 3) && (appState.feynmanSavedTopics && appState.feynmanSavedTopics.length >= 1);
+
+      const steps = [
+        { id: '1', done: step1Done },
+        { id: '2', done: step2Done },
+        { id: '3', done: step3Done },
+        { id: '4', done: step4Done }
+      ];
+
+      let doneCount = 0;
+      steps.forEach(function (s) {
+        if (s.done) doneCount++;
+        const nav = document.getElementById('nav-step-' + s.id);
+        const st = document.getElementById('status-step-' + s.id);
+        if (nav) nav.classList.toggle('is-done', s.done);
+        if (st) st.textContent = s.done ? '已完成探索' : (s.id === '4' ? '待挑戰' : '待探索');
+      });
+
+      const hudTasks = document.getElementById('hud-tasks');
+      if (hudTasks) hudTasks.textContent = doneCount + ' / 4';
+
+      let correctCount = 0;
+      const ansObj = appState.examAnswers || {};
+      Object.keys(ansObj).forEach(function (idx) {
+        const q = EXAM_QUESTIONS[Number(idx)];
+        if (q) {
+          const picked = q.options.find(function (o) { return o.key === ansObj[idx]; });
+          if (picked && picked.correct) correctCount++;
+        }
+      });
+      const hudQuiz = document.getElementById('hud-quiz');
+      if (hudQuiz) hudQuiz.textContent = correctCount + ' / ' + EXAM_QUESTIONS.length;
+
+      const hudFeynman = document.getElementById('hud-feynman');
+      const savedLen = (appState.feynmanSavedTopics || []).length;
+      if (hudFeynman) {
+        hudFeynman.textContent = savedLen > 0 ? ('已認證 ' + savedLen + ' 題') : '未儲存';
+      }
+    }
+
+    function resetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = '再點一次確認重設';
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.innerHTML = '<i data-lucide="rotate-ccw" style="width:16px;height:16px;" aria-hidden="true"></i> 重設學習紀錄';
+      if (window.lucide) window.lucide.createIcons();
+
+      appState = {
+        selectedPort: 'shanghai',
+        selectedEra: '1840',
+        openedFacets: [],
+        quickCheck1: null,
+        classifiedQuotes: {},
+        qiuJinChoices: {},
+        examIndex: 0,
+        examAnswers: {},
+        feynmanTopic: 'city',
+        feynmanDrafts: { city: '', women: '', qiujin: '' },
+        feynmanSavedTopics: []
+      };
+
+      // Hide opened boxes cleanly
+      ['facet-1', 'facet-2', 'facet-3', 'facet-4', 'facet-5', 'facet-6', 'qc-feedback-1', 'qj-outcome-1', 'qj-outcome-2', 'qj-outcome-3', 'feynman-check-result', 'feynman-model-box'].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.hidden = true;
+      });
+      ['cls-fb-1', 'cls-fb-2', 'cls-fb-3'].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = '';
+      });
+      document.querySelectorAll('#quick-check-1 .option-btn').forEach(function (b) {
+        b.classList.remove('is-correct', 'is-wrong');
+      });
+      document.querySelectorAll('.dilemma-choices .btn').forEach(function (b) {
+        b.classList.remove('is-active');
+      });
+
+      applyStateToUI();
+      saveState();
+    }
+
+    /* ==================== SECTION 01: MAP & ERA ==================== */
+    function handlePortKey(ev, portId) {
+      if (ev.key === 'Enter' || ev.key === ' ') {
+        ev.preventDefault();
+        selectPort(portId);
+      }
+    }
+
+    function selectPort(portId, skipSave) {
+      const info = PORT_DATA[portId] || PORT_DATA.shanghai;
+      const titleEl = document.getElementById('port-detail-title');
+      const descEl = document.getElementById('port-detail-desc');
+      if (titleEl) titleEl.textContent = info.title;
+      if (descEl) descEl.textContent = info.desc;
+
+      // Highlight selected port circle stroke
+      Object.keys(PORT_DATA).forEach(function (k) {
+        const dot = document.getElementById('dot-' + k);
+        if (!dot) return;
+        if (k === portId) {
+          dot.setAttribute('stroke', 'var(--primary-container)');
+          dot.setAttribute('stroke-width', '3.5');
+        } else {
+          dot.setAttribute('stroke', 'var(--on-primary)');
+          dot.setAttribute('stroke-width', '2');
+        }
+      });
+
+      appState.selectedPort = portId;
+      if (!skipSave) {
+        updateHUD();
+        saveState();
+      }
+    }
+
+    function setEra(eraKey, skipSave) {
+      const d = ERA_DATA[eraKey] || ERA_DATA['1840'];
+      ['1840', '1880', '1900'].forEach(function (k) {
+        const b = document.getElementById('era-btn-' + k);
+        if (b) b.classList.toggle('is-active', k === eraKey);
+      });
+
+      const mapping = {
+        'era-city-badge': d.cityBadge,
+        'era-city-title': d.cityTitle,
+        'era-city-text': d.cityText,
+        'era-rural-badge': d.ruralBadge,
+        'era-rural-title': d.ruralTitle,
+        'era-rural-text': d.ruralText,
+        'era-city-pct': d.cityPct + '%',
+        'era-rural-pct': d.ruralPct + '%',
+        'era-gap-note': d.gapNote
+      };
+      Object.keys(mapping).forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = mapping[id];
+      });
+
+      const cBar = document.getElementById('era-city-bar');
+      const rBar = document.getElementById('era-rural-bar');
+      if (cBar) cBar.style.width = d.cityPct + '%';
+      if (rBar) rBar.style.width = d.ruralPct + '%';
+
+      appState.selectedEra = eraKey;
+      if (!skipSave) {
+        updateHUD();
+        saveState();
+      }
+    }
+
+    /* ==================== SECTION 02: FACETS & QUICK CHECK ==================== */
+    function toggleFacet(btn, targetId) {
+      const box = document.getElementById(targetId);
+      if (!box) return;
+      const willOpen = box.hidden;
+      box.hidden = !willOpen;
+      if (willOpen && appState.openedFacets.indexOf(targetId) === -1) {
+        appState.openedFacets.push(targetId);
+        updateHUD();
+        saveState();
+      }
+    }
+
+    function answerQuickCheck(num, choice, isCorrect) {
+      appState.quickCheck1 = { choice: choice, correct: isCorrect };
+      renderQuickCheck1Feedback(choice, isCorrect);
+      updateHUD();
+      saveState();
+    }
+
+    function renderQuickCheck1Feedback(choice, isCorrect) {
+      const buttons = document.querySelectorAll('#quick-check-1 .option-btn');
+      buttons.forEach(function (btn) {
+        btn.classList.remove('is-correct', 'is-wrong');
+        if (btn.textContent.trim().startsWith(choice + '.')) {
+          btn.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
+        }
+      });
+
+      const fb = document.getElementById('qc-feedback-1');
+      if (!fb) return;
+      fb.hidden = false;
+      fb.classList.remove('is-correct', 'is-wrong');
+      fb.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
+      if (isCorrect) {
+        fb.innerHTML = `<strong>答對了！</strong>《新民叢報》是梁啟超戊戌政變失敗逃亡日本後在 1902 年創辦的刊物，自然會抨擊慈禧與守舊派，並主張變法改革與君主立憲！`;
+      } else {
+        fb.innerHTML = `<strong>再想一下喔：</strong>選項 A 忽略了創辦人是逃亡海外的維新派梁啟超；選項 C 則說成傳教士林樂知創辦的《萬國公報》早期型態。再點一次正確選項試試看！`;
+      }
+    }
+
+    /* ==================== SECTION 03: VIEWPOINTS & QIU JIN ==================== */
+    function classifyQuote(qNum, pick) {
+      appState.classifiedQuotes[qNum] = pick;
+      renderClassifyFeedback(qNum, pick);
+      updateHUD();
+      saveState();
+    }
+
+    function renderClassifyFeedback(qNum, pick) {
+      const rule = CLASSIFY_FEEDBACK[qNum];
+      const fb = document.getElementById('cls-fb-' + qNum);
+      if (!rule || !fb) return;
+      const isRight = pick === rule.answer;
+      fb.style.color = isRight ? 'var(--positive)' : 'var(--error)';
+      fb.innerHTML = isRight ? ('<strong>[正確]</strong> ' + rule.ok) : ('<strong>[再對照一次]</strong> ' + rule.err);
+
+      const count = Object.keys(appState.classifiedQuotes || {}).length;
+      const lbl = document.getElementById('classify-score-label');
+      if (lbl) lbl.textContent = '已判斷 ' + count + ' / 3 則';
+    }
+
+    function chooseQiuJin(step, choice) {
+      appState.qiuJinChoices[step] = choice;
+      renderQiuJinOutcome(step, choice);
+      updateHUD();
+      saveState();
+    }
+
+    function renderQiuJinOutcome(step, choice) {
+      const outcomeEl = document.getElementById('qj-outcome-' + step);
+      const data = QIUJIN_OUTCOMES[step];
+      if (!outcomeEl || !data || !data[choice]) return;
+      outcomeEl.hidden = false;
+      outcomeEl.innerHTML = data[choice];
+
+      // Button active state
+      const btnIds = step === 1 ? ['qj-1-stay', 'qj-1-go']
+                   : step === 2 ? ['qj-2-teach', 'qj-2-rev']
+                   : ['qj-3-flee', 'qj-3-sacrifice'];
+      btnIds.forEach(function (bid) {
+        const b = document.getElementById(bid);
+        if (!b) return;
+        const matches = bid.endsWith('-' + choice);
+        b.classList.toggle('is-active', matches);
+      });
+    }
+
+    /* ==================== SECTION 04A: EXAM DETECTIVE ==================== */
+    function renderExamQuestion() {
+      const idx = appState.examIndex || 0;
+      const q = EXAM_QUESTIONS[idx];
+      if (!q) return;
+
+      const prog = document.getElementById('exam-q-progress');
+      const src = document.getElementById('exam-q-source');
+      const stem = document.getElementById('exam-q-stem');
+      const opts = document.getElementById('exam-q-options');
+      const fb = document.getElementById('exam-q-feedback');
+      const dots = document.getElementById('exam-nav-dots');
+
+      if (prog) prog.textContent = '第 ' + (idx + 1) + ' 題／共 ' + EXAM_QUESTIONS.length + ' 題';
+      if (src) src.textContent = q.source;
+      if (stem) stem.textContent = q.stem;
+
+      if (dots) {
+        dots.innerHTML = '';
+        EXAM_QUESTIONS.forEach(function (_, i) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn btn-secondary';
+          btn.style.minHeight = '36px';
+          btn.style.padding = '0.25rem 0.65rem';
+          btn.textContent = String(i + 1);
+          if (i === idx) btn.classList.add('is-active');
+          btn.onclick = function () {
+            appState.examIndex = i;
+            renderExamQuestion();
+          };
+          dots.appendChild(btn);
+        });
+      }
+
+      const savedPick = appState.examAnswers[idx];
+
+      if (opts) {
+        opts.innerHTML = '';
+        q.options.forEach(function (o) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn option-btn';
+          btn.textContent = o.text;
+          if (savedPick) {
+            if (o.correct) btn.classList.add('is-correct');
+            else if (savedPick === o.key) btn.classList.add('is-wrong');
+          }
+          btn.onclick = function () {
+            appState.examAnswers[idx] = o.key;
+            renderExamQuestion();
+            updateHUD();
+            saveState();
+          };
+          opts.appendChild(btn);
+        });
+      }
+
+      if (fb) {
+        if (savedPick) {
+          const pickedOpt = q.options.find(function (o) { return o.key === savedPick; });
+          const ok = pickedOpt && pickedOpt.correct;
+          fb.hidden = false;
+          fb.classList.remove('is-correct', 'is-wrong');
+          fb.classList.add(ok ? 'is-correct' : 'is-wrong');
+          fb.innerHTML = (ok ? '<strong>破案成功！</strong> ' : '<strong>抓到盲點囉！</strong> ') + q.explanation;
+        } else {
+          fb.hidden = true;
+          fb.innerHTML = '';
+        }
+      }
+
+      const prevBtn = document.getElementById('exam-prev-btn');
+      const nextBtn = document.getElementById('exam-next-btn');
+      if (prevBtn) prevBtn.disabled = (idx === 0);
+      if (nextBtn) nextBtn.disabled = (idx === EXAM_QUESTIONS.length - 1);
+    }
+
+    function moveExamQuestion(delta) {
+      const next = (appState.examIndex || 0) + delta;
+      if (next >= 0 && next < EXAM_QUESTIONS.length) {
+        appState.examIndex = next;
+        renderExamQuestion();
+      }
+    }
+
+    /* ==================== SECTION 04B: FEYNMAN STUDIO ==================== */
+    function changeFeynmanTopic(topicKey) {
+      appState.feynmanTopic = topicKey;
+      renderFeynmanTopic(topicKey);
+      saveState();
+    }
+
+    function renderFeynmanTopic(topicKey) {
+      const t = FEYNMAN_TOPICS[topicKey] || FEYNMAN_TOPICS.city;
+      const brickBox = document.getElementById('feynman-bricks');
+      const draftEl = document.getElementById('feynman-draft-input');
+      const modelText = document.getElementById('feynman-model-text');
+      const modelBox = document.getElementById('feynman-model-box');
+      const checkRes = document.getElementById('feynman-check-result');
+
+      if (brickBox) {
+        brickBox.innerHTML = '';
+        t.bricks.forEach(function (label) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'brick-btn';
+          b.textContent = '+ ' + label;
+          b.onclick = function () {
+            insertBrick(label);
+          };
+          brickBox.appendChild(b);
+        });
+      }
+
+      if (draftEl) {
+        draftEl.value = (appState.feynmanDrafts && appState.feynmanDrafts[topicKey]) || '';
+      }
+      if (modelText) modelText.textContent = t.model;
+      if (modelBox) modelBox.hidden = true;
+      if (checkRes) checkRes.hidden = true;
+    }
+
+    function insertBrick(word) {
+      const draftEl = document.getElementById('feynman-draft-input');
+      if (!draftEl) return;
+      const cleanWord = word.replace(/（.*?）/g, '');
+      const sep = draftEl.value.trim().length > 0 ? ' ' : '';
+      draftEl.value = draftEl.value + sep + cleanWord;
+      onFeynmanDraftInput();
+      draftEl.focus();
+    }
+
+    function onFeynmanDraftInput() {
+      const draftEl = document.getElementById('feynman-draft-input');
+      if (!draftEl) return;
+      const key = appState.feynmanTopic || 'city';
+      appState.feynmanDrafts[key] = draftEl.value;
+    }
+
+    function evaluateFeynmanDraft() {
+      const key = appState.feynmanTopic || 'city';
+      const draftEl = document.getElementById('feynman-draft-input');
+      const msgEl = document.getElementById('feynman-save-msg');
+      const resEl = document.getElementById('feynman-check-result');
+      if (!draftEl || !resEl) return;
+
+      const text = draftEl.value.trim();
+      appState.feynmanDrafts[key] = text;
+
+      if (text.length < 15) {
+        if (msgEl) {
+          msgEl.style.color = 'var(--error)';
+          msgEl.textContent = '請至少寫 15 個字以上的完整白話解釋再進行健檢！';
+        }
+        resEl.hidden = true;
+        return;
+      }
+
+      const topicObj = FEYNMAN_TOPICS[key];
+      const hasLength = text.length >= 40;
+      const hasCause = /(因為|所以|為了|導致|讓|因此|結果|影響|不像|但是|卻)/.test(text);
+      let matchedKeywords = 0;
+      topicObj.keywords.forEach(function (kw) {
+        if (text.indexOf(kw) !== -1) matchedKeywords++;
+      });
+      const hasCoreConcepts = matchedKeywords >= 2;
+
+      resEl.hidden = false;
+      resEl.innerHTML =
+        '<div class="check-pill ' + (hasLength ? 'pass' : 'warn') + '">' +
+          '<strong>1. 解說完整度（目前 ' + text.length + ' 字）</strong><br>' +
+          (hasLength ? '篇幅充足，能把前因後果講清楚。' : '建議再補充到 40 字以上，加一個生活比喻會更生動！') +
+        '</div>' +
+        '<div class="check-pill ' + (hasCause ? 'pass' : 'warn') + '">' +
+          '<strong>2. 因果邏輯連結</strong><br>' +
+          (hasCause ? '很棒！你有使用因果或轉折詞把故事串起來。' : '提醒：試著加入「因為…所以…」或「就像…」，不要只列名詞喔！') +
+        '</div>' +
+        '<div class="check-pill ' + (hasCoreConcepts ? 'pass' : 'warn') + '">' +
+          '<strong>3. 核心史實覆蓋（命中 ' + matchedKeywords + ' 個）</strong><br>' +
+          (hasCoreConcepts ? '有準確抓到本題關鍵歷史脈絡！' : '建議多點上方的概念詞磚，確保重要史實沒有漏掉。') +
+        '</div>';
+
+      if (hasLength && hasCause && hasCoreConcepts) {
+        if (appState.feynmanSavedTopics.indexOf(key) === -1) {
+          appState.feynmanSavedTopics.push(key);
+        }
+        if (msgEl) {
+          msgEl.style.color = 'var(--positive)';
+          msgEl.textContent = '通過費曼小老師檢核！已記錄你的輸出成果。';
+        }
+      } else {
+        if (msgEl) {
+          msgEl.style.color = 'var(--tertiary)';
+          msgEl.textContent = '草稿已儲存，可參考上方黃色提示再優化一次！';
+        }
+      }
+
+      updateHUD();
+      saveState();
+    }
+
+    function toggleModelAnswer() {
+      const box = document.getElementById('feynman-model-box');
+      if (box) box.hidden = !box.hidden;
+    }
+
+    function exportFeynmanNotes() {
+      const lines = [
+        `=== 晚清的社會文化變遷｜費曼學習筆記 ===`,
+        ``,
+        `[會考偵錯成績] ` + (document.getElementById('hud-quiz') ? document.getElementById('hud-quiz').textContent : ''),
+        ``,
+        `--- 題目 A：城市新風貌與城鄉差距 ---`,
+        appState.feynmanDrafts.city || `（尚未撰寫）`,
+        ``,
+        `--- 題目 B：中西興女學與解纏足觀點差異 ---`,
+        appState.feynmanDrafts.women || `（尚未撰寫）`,
+        ``,
+        `--- 題目 C：秋瑾與晚清婦女角色轉變 ---`,
+        appState.feynmanDrafts.qiujin || `（尚未撰寫）`,
+        ``
+      ];
+      const content = lines.join('\n');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'late_qing_feynman_notes.txt'
+        });
+      } else {
+        const msgEl = document.getElementById('feynman-save-msg');
+        if (msgEl) {
+          msgEl.style.color = 'var(--secondary)';
+          msgEl.textContent = '預覽環境未連結下載器，你的筆記已保留在輸入框中。';
+        }
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', loadStateAndInit);
+  </script>
+</body>
+</html>
